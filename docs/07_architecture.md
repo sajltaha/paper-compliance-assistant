@@ -28,7 +28,7 @@ Uploaded article and requirement text are untrusted data: instructions embedded 
 
 ## Storage history deletion and provider consent
 
-The Go API owns persistence. It writes original files and extracted blocks to generated local paths, and metadata, immutable criteria versions, runs and findings to relational storage. GET history and GET run read saved data through Go; they do not invoke the LLM again. The component diagram shows direct bidirectional Go/storage connections.
+The Go API owns persistence. It writes original files and extracted blocks to generated local paths, and metadata, immutable criteria versions, runs and findings to SQLite. The database file and local file storage must survive application restarts; persist their directories in Docker volumes and exclude private data from Git. GET history and GET run read saved data through Go; they do not invoke the LLM again. The component diagram shows direct bidirectional Go/storage connections.
 
 UC1/UC3: explain the configured external provider and the extracted content to be sent, require confirmation for that run, and make no provider request after cancellation. UC5: list saved run IDs, reopen a run using its stored version/configuration and clearly show a missing document. Deletion requires confirmation of the document and dependent runs, removes linked blocks/findings/local files and reports failure honestly; original private content is never committed to Git.
 
@@ -36,10 +36,10 @@ Request and error examples are in the [API contract](API_CONTRACT.md). The requi
 
 ## Technology decisions and open choices
 
-These are qualitative proposals from the first checkpoint, not measured benchmarks or final implementation decisions.
+These decisions build on the first-checkpoint proposals. SQLite is selected for the local single-user diploma MVP; other provisional choices and performance targets require implementation or pilot validation.
 
 - **Application:** Vue 3, TypeScript, Tailwind CSS and Pinia for the interface; Go for API orchestration, storage and validation. REST/JSON is the proposed browser and adapter boundary, with Docker Compose for reproducible local startup. A Python parser adapter may use FastAPI internally if needed; it is not a replacement for the Go application backend.
-- **Storage:** PostgreSQL is the provisional relational design for versioned criteria, runs and findings. SQLite is a strong fallback for a single-user MVP if simpler deployment outweighs concurrency needs. Test persistence and consistency before choosing.
+- **Storage (selected):** SQLite is the embedded relational database for the single-user MVP. Go owns database access through a repository/data-access boundary; the AI adapter does not access the database directly. Store the database in a persistent local directory (the proposed `DATABASE_PATH=private_data/pca.db`), without a separate database container. Enable foreign-key enforcement, use transactions and versioned migrations, and test concurrent worker writes and restart persistence. PostgreSQL is a possible future migration for a multi-user deployment, not an MVP dependency. The database driver and migration tooling remain implementation choices.
 - **Parsing:** Docling is a provisional candidate. Compare it with GROBID plus a DOCX parser and a simple PDF/DOCX text baseline on the same permitted fixtures. Measure reading order, section/table retention, source anchors, failure signals and setup effort. Plain text cannot establish fonts, margins or complex layout compliance.
 - **Evaluation:** Hybrid deterministic rules plus an LLM is the proposed method; the backend validates result coverage and source evidence. Rules-only and whole-document LLM prompts are comparison baselines. Start with source blocks and explicit context limits; add retrieval only if testing demonstrates benefit.
 - **Provider:** OpenAI API is planned; model selection, cost and quality remain to be evaluated. Provider calls require a server-side key and internet access; the local prototype does not.

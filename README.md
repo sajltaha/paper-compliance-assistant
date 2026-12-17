@@ -10,7 +10,7 @@ The project is under development. Available: a standalone UX demo and basic PDF/
 
 ## Planned stack
 
-Vue 3, TypeScript, Tailwind CSS, Pinia, Go, REST/JSON, OpenAI API and Docker Compose. Storage and document-parser choices are still provisional.
+Vue 3, TypeScript, Tailwind CSS, Pinia, Go, SQLite, REST/JSON, OpenAI API and Docker Compose. SQLite is selected for the local single-user MVP; the document-parser choice is still provisional.
 
 ## Structure
 
