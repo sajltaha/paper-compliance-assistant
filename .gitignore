@@ -9,3 +9,4 @@ uploads/
 private_data/
 *.log
 .DS_Store
+.idea/
