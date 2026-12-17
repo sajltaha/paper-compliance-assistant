@@ -1,5 +1,17 @@
-# Backend status
+# Backend
 
-The document-intake library in internal/document validates basic PDF/DOCX signatures, file size and filename and calculates SHA-256. Run `go test ./...` from backend with Go 1.23 or a compatible newer version.
+The Go document-intake package in `internal/document` implements basic PDF/DOCX validation:
 
-There is no HTTP server or persistence implementation yet. Extraction, storage, upload hardening and external AI integration are tracked separately in PCA-17 through PCA-19.
+- PDF extension and `%PDF-` header;
+- DOCX ZIP entries `[Content_Types].xml` and `word/document.xml`;
+- configurable file-size limit (20 MiB by default);
+- basename-only filename validation;
+- normalized metadata and SHA-256 fingerprint.
+
+Run tests from this directory with Go 1.23+:
+
+```bash
+go test ./...
+```
+
+The checks do not establish full document validity or extract text. The HTTP API, persistence, extraction, upload/archive hardening and AI integration remain planned. See the [API contract](../docs/API_CONTRACT.md) and [architecture](../docs/07_architecture.md).

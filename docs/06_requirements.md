@@ -2,6 +2,8 @@
 
 Requirements use Must, Should and Could priorities. The current MVP has 12 functional and 8 non-functional requirements. Every requirement has a test identifier and an acceptance criterion. Numerical limits below are proposed engineering targets, not measured achievements, and require review against stakeholder evidence.
 
+The proposed local MVP focuses on English, text-based PDF/DOCX scientific manuscripts and conference requirements. It is a decision-support tool, not an autonomous acceptance decision, a replacement for scientific peer review, plagiarism certification or a guarantee of unsupported formatting checks.
+
 | ID and priority | Requirement | Acceptance criterion |
 | --- | --- | --- |
 | FR01 Must | Upload a scientific paper in PDF or DOCX | A valid supported file at or below 20 MiB (20,971,520 bytes) creates a document ID; unsupported, malformed, encrypted or oversize files return an explicit error. |
@@ -30,6 +32,8 @@ Four result states avoid conflating absent evidence with compliance: pass, fail,
 The versioned result contract requires criterion_id, status, engine, explanation, evidence and recommendation. Evidence contains a block_id and a matching quote; page numbers are nullable and derived from the PDF parser, while DOCX uses stable paragraph/table anchors. The backend checks completeness, uniqueness, schema conformance and anchor validity before presenting a result.
 
 ## Analysis to requirements and tasks
+
+The task IDs in this table refer to the first-checkpoint plan; implementation tasks will be reviewed before development. The requirements themselves remain the baseline.
 
 | Analysis | Requirements | Implementation tasks | Design consequence |
 | --- | --- | --- | --- |

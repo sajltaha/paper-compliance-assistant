@@ -1,2 +1,5 @@
-# Frontend implementation
-Reserved for the implementation phase. No working application or passed automated tests are claimed. Requirements, contract and planned checks are in docs/. The standalone UX demonstration is in prototype/.
+# Frontend
+
+Planned Vue 3 application with TypeScript, Tailwind CSS and Pinia. No application is implemented yet.
+
+See the [standalone UX demo](../prototype/index.html) and [API contract](../docs/API_CONTRACT.md).

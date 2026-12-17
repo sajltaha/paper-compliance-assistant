@@ -32,4 +32,55 @@ The Go API owns persistence. It writes original files and extracted blocks to ge
 
 UC1/UC3: explain the configured external provider and the extracted content to be sent, require confirmation for that run, and make no provider request after cancellation. UC5: list saved run IDs, reopen a run using its stored version/configuration and clearly show a missing document. Deletion requires confirmation of the document and dependent runs, removes linked blocks/findings/local files and reports failure honestly; original private content is never committed to Git.
 
-The complete FR to component/data/API mapping and request/error examples are in docs/ARCHITECTURE_TRACEABILITY.md and docs/API_CONTRACT.md. These are design contracts, not implemented endpoints.
+Request and error examples are in the [API contract](API_CONTRACT.md). The requirement-to-component mapping below is a design contract, not an implementation.
+
+## Technology decisions and open choices
+
+These are qualitative proposals from the first checkpoint, not measured benchmarks or final implementation decisions.
+
+- **Application:** Vue 3, TypeScript, Tailwind CSS and Pinia for the interface; Go for API orchestration, storage and validation. REST/JSON is the proposed browser and adapter boundary, with Docker Compose for reproducible local startup. A Python parser adapter may use FastAPI internally if needed; it is not a replacement for the Go application backend.
+- **Storage:** PostgreSQL is the provisional relational design for versioned criteria, runs and findings. SQLite is a strong fallback for a single-user MVP if simpler deployment outweighs concurrency needs. Test persistence and consistency before choosing.
+- **Parsing:** Docling is a provisional candidate. Compare it with GROBID plus a DOCX parser and a simple PDF/DOCX text baseline on the same permitted fixtures. Measure reading order, section/table retention, source anchors, failure signals and setup effort. Plain text cannot establish fonts, margins or complex layout compliance.
+- **Evaluation:** Hybrid deterministic rules plus an LLM is the proposed method; the backend validates result coverage and source evidence. Rules-only and whole-document LLM prompts are comparison baselines. Start with source blocks and explicit context limits; add retrieval only if testing demonstrates benefit.
+- **Provider:** OpenAI API is planned; model selection, cost and quality remain to be evaluated. Provider calls require a server-side key and internet access; the local prototype does not.
+
+Full alternative comparisons are preserved in the [first-checkpoint technology review](https://github.com/sajltaha/paper-compliance-assistant/blob/prob-period-1/docs/05_technology.md).
+
+## Technical risks
+
+| Risk | Impact | Mitigation and owner |
+| --- | --- | --- |
+| Incorrect PDF reading order | Missing sections become false failures. | Compare parser outputs, retain provenance, test multi-column files. Kaisar. |
+| LLM hallucinations or injection | Unsupported recommendations or manipulated assessment. | Validate source anchors, abstain, isolate document content, use adversarial tests. Kaisar and Talgat. |
+| Unverifiable formatting | Plain text cannot prove fonts, margins or column geometry. | Declare unsupported checks; add layout extraction only with tests. Kaisar. |
+| API cost or service failure | Unbounded calls or stalled analysis. | Explicit limits, retries, failure states, budget records and configurable model. Talgat. |
+| Small biased evaluation set | Apparent quality does not generalize. | Document split, independent labels, task-level error analysis and limited claims. Kaisar. |
+
+## Requirement-to-component, data and API mapping
+
+All rows are proposed implementation responsibilities. Current validator and mock do not implement the complete contracts.
+
+| Requirement | Component | Data | API |
+| --- | --- | --- | --- |
+| FR01 | Go orchestration and storage | Document / Run | POST documents; GET analyses |
+| FR02 | Parser adapter + Go quality gate | Block + provenance | GET documents/{id}/blocks |
+| FR03 | Vue criteria editor + Go version store | SourceProfile + CriteriaSet + Criterion | POST criteria-sets |
+| FR04 | Vue criteria editor + Go version store | SourceProfile + CriteriaSet + Criterion | POST criteria-sets |
+| FR05 | Rules / LLM adapter + Go result validator | Criterion + Block + Finding + Run | POST analyses; GET analyses/{id} |
+| FR06 | Rules / LLM adapter + Go result validator | Criterion + Block + Finding + Run | POST analyses; GET analyses/{id} |
+| FR07 | Rules / LLM adapter + Go result validator | Criterion + Block + Finding + Run | POST analyses; GET analyses/{id} |
+| FR08 | Go persistence + Vue history | DocumentVersion + Run | GET analyses; GET analyses/{id} |
+| FR09 | Vue export + Go result reader | Run manifest + findings | GET analyses/{id} |
+| FR10 | Go intake/orchestration + Vue recheck/history | DocumentVersion + CriteriaSetVersion + Run | POST documents; POST analyses; GET analyses/{id} |
+| FR11 | Rules / LLM adapter + Go result validator | Criterion + Block + Finding + Run | POST analyses; GET analyses/{id} |
+| FR12 | Vue consent/delete + Go controller | Consent + Document + dependent records | POST analyses; DELETE documents/{id} |
+| NFR01 | Go orchestration and storage | Document / Run | POST documents; GET analyses |
+| NFR02 | Rules / LLM adapter + Go result validator | Criterion + Block + Finding + Run | POST analyses; GET analyses/{id} |
+| NFR03 | Go orchestration and storage | Document / Run | POST documents; GET analyses |
+| NFR04 | Docker Compose configuration + service health checks | Environment/dependency versions + startup log | Deployment concern; documented local startup and service smoke checks |
+| NFR05 | Go timing instrumentation + provider adapter | Run stage durations + provider token/cost records | GET analyses/{id}; offline aggregation over recorded runs |
+| NFR06 | Offline evaluation runner + independent annotation/adjudication | Frozen corpus manifest + gold labels + predictions + metrics | Evaluation procedure; application findings exported for comparison |
+| NFR07 | Vue controls, focus management and status/error announcements | UI labels + focus order + accessibility check records | UI concern across UC1-UC6; no dedicated REST endpoint |
+| NFR08 | Rules / LLM adapter + Go result validator | Criterion + Block + Finding + Run | POST analyses; GET analyses/{id} |
+
+All three diagrams are editable SVG sources. The original checkpoint research, report-generation files, PNG exports and review records remain available in the [first checkpoint archive](https://github.com/sajltaha/paper-compliance-assistant/tree/prob-period-1).
