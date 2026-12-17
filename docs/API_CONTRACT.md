@@ -46,3 +46,19 @@ Provider data is untrusted. Validate schema, one result per confirmed criterion,
 ## Retry classification
 
 The error envelope always reports retryable explicitly. Timeouts, rate limits and transient provider failures can allow bounded retry with backoff and a recorded new attempt. A provider refusal or permanent request/authentication error is not retried automatically with the same inputs; explain the failure and require an appropriate input/configuration change. Invalid model output permits only a bounded validation/retry policy, never a fabricated success. Failure records remain part of the run history.
+
+## Internal AI service API
+
+The selected service boundary uses one Python/FastAPI service on the internal application network, called by Go, not directly by the browser. The routes below are agreed integration points; exact request schemas, limits and fixtures must be finalized before implementation. No endpoints are implemented yet.
+
+| Method | Internal resource | Request | Response |
+| --- | --- | --- | --- |
+| POST | /extract | Multipart PDF/DOCX and document identifier | Ordered blocks with stable anchors, parser version, extraction status and warnings |
+| POST | /normalize | Requirement source text and metadata; provider consent when external processing is needed | Draft criteria retaining rule wording, source anchors, modality and applicability |
+| POST | /evaluate | Run ID, document blocks, confirmed criterion-set version and criteria, configuration and provider consent | Findings-only payload conforming to [ai_contract.schema.json](ai_contract.schema.json), plus separately recorded run configuration and metrics |
+
+For normalization, the browser needs a draft-generation flow through the Go API before confirming a criterion set. The public route and request details for that draft step remain to be agreed; POST /api/criteria-sets continues to store the confirmed version.
+
+Go owns file limits, storage, consent and run lifecycle. Before any external model call (including normalization if it uses the provider), confirm the provider and specific content to be sent. The internal service must not fetch user-provided URLs or send unapproved content to an external provider.
+
+Go validates the returned findings against the shared schema, confirmed criterion IDs, block ownership and matching quotes. The findings object is distinct from internal operational metadata. Return explicit errors and bounded timeouts; preserve failed attempts. Python does not persist application data in SQLite. The provider API key is server-side only.

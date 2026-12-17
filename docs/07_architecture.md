@@ -1,6 +1,6 @@
 # 7 Architecture and diagrams
 
-The context, use-case and component diagrams describe the same local single-user system. The author operates a Vue client; the Go application coordinates storage, document parsing, rule checks and external LLM requests. The parser and judge are replaceable adapters. The external AI provider is outside the local trust boundary. No separate admin system or multi-user authentication is assumed for the first local MVP.
+The context, use-case and component diagrams describe the same local single-user system. The author operates a Vue client; the Go application coordinates storage, document parsing, rule checks and external LLM requests. Document extraction, criterion normalization and hybrid evaluation are modules of one internal Python/FastAPI service. The parser and judge remain replaceable adapters. The external AI provider is outside the local trust boundary. No separate admin system or multi-user authentication is assumed for the first local MVP.
 
 ![Figure 1 System context and external processing boundary](../diagrams/01_context.svg)
 
@@ -10,7 +10,7 @@ The context, use-case and component diagrams describe the same local single-user
 
 ## Processing flow and data model
 
-The backend validates an upload and computes its content hash, stores the file under a generated path, extracts structured blocks, and displays extraction warnings. The user confirms normalized criteria. A versioned analysis run then executes supported rules and semantic checks, validates results and evidence, persists the outcome and returns it for inspection. A provider failure yields an explicit failed run. Rechecking a revision creates a separate run.
+The Go backend validates an upload, computes its content hash and stores the file under a generated path. It sends the file to the Python service for extraction, stores structured blocks and exposes extraction warnings. The service prepares draft criteria from the requirement source. The user confirms normalized criteria. A versioned analysis run then executes supported rules and semantic checks, validates results and evidence, persists the outcome and returns it for inspection. A provider failure yields an explicit failed run. Rechecking a revision creates a separate run.
 
 | Entity | Key data | Relationship |
 | --- | --- | --- |
@@ -21,6 +21,20 @@ The backend validates an upload and computes its content hash, stores the file u
 | Finding | Criterion ID, status, engine, explanation, source anchors, recommendation | Belongs to one run; valid source references are checked. |
 
 Proposed REST resources are POST /api/documents, POST /api/criteria-sets, POST /api/analyses, GET /api/analyses/{id}, GET /api/analyses and DELETE /api/documents/{id}. Runs may expose queued, processing, completed and failed states; the first implementation can use a local worker without a separate distributed queue. Schema examples and data-model notes are included as editable repository files.
+
+## Internal AI service boundary
+
+The AI service receives requests only from Go and has no direct access to SQLite. Python packages and implementation details remain internal; HTTP/JSON is the integration contract (multipart upload for files).
+
+| Module | Internal endpoint | Responsibility |
+| --- | --- | --- |
+| Document processing | POST /extract | Extract PDF/DOCX blocks, retain reading order, source anchors and warnings |
+| Criteria normalization | POST /normalize | Convert requirement text and source metadata to editable draft criteria; Go stores only the user-confirmed version for analysis |
+| Hybrid evaluation | POST /evaluate | Evaluate supported formal rules and semantic criteria; return criterion-level findings referencing extracted blocks |
+
+Go controls run lifecycle, limits, consent, persistence and final schema/evidence validation. Python makes the provider request only when authorized for the specified content and operation; local extraction itself does not require an external provider. Unsupported layout/OCR checks abstain or fail extraction explicitly. Go returns failed states for invalid or unavailable results rather than inventing successful findings.
+
+The detailed service boundaries and preliminary payloads are in the [API contract](API_CONTRACT.md#internal-ai-service-api). Start without a separate message broker, vector database or retrieval framework. Add such dependencies only if an implementation pilot demonstrates a need.
 
 ## Reliability boundaries
 
@@ -36,12 +50,12 @@ Request and error examples are in the [API contract](API_CONTRACT.md). The requi
 
 ## Technology decisions and open choices
 
-These decisions build on the first-checkpoint proposals. SQLite is selected for the local single-user diploma MVP; other provisional choices and performance targets require implementation or pilot validation.
+These decisions build on the first-checkpoint proposals. SQLite and an internal Python/FastAPI service are selected for the local single-user diploma MVP; parser and model choices and performance targets require implementation or pilot validation.
 
-- **Application:** Vue 3, TypeScript, Tailwind CSS and Pinia for the interface; Go for API orchestration, storage and validation. REST/JSON is the proposed browser and adapter boundary, with Docker Compose for reproducible local startup. A Python parser adapter may use FastAPI internally if needed; it is not a replacement for the Go application backend.
+- **Application:** Vue 3, TypeScript, Tailwind CSS and Pinia for the interface; Go for API orchestration, storage and validation. REST/JSON is the proposed browser and adapter boundary, with Docker Compose for reproducible local startup. One internal Python/FastAPI service performs document processing, criterion normalization and evaluation via REST/JSON. Go remains the only public application backend, orchestrator and persistence owner. The local Compose design has frontend, backend and AI service containers, with SQLite embedded in Go's persistence layer.
 - **Storage (selected):** SQLite is the embedded relational database for the single-user MVP. Go owns database access through a repository/data-access boundary; the AI adapter does not access the database directly. Store the database in a persistent local directory (the proposed `DATABASE_PATH=private_data/pca.db`), without a separate database container. Enable foreign-key enforcement, use transactions and versioned migrations, and test concurrent worker writes and restart persistence. PostgreSQL is a possible future migration for a multi-user deployment, not an MVP dependency. The database driver and migration tooling remain implementation choices.
 - **Parsing:** Docling is a provisional candidate. Compare it with GROBID plus a DOCX parser and a simple PDF/DOCX text baseline on the same permitted fixtures. Measure reading order, section/table retention, source anchors, failure signals and setup effort. Plain text cannot establish fonts, margins or complex layout compliance.
-- **Evaluation:** Hybrid deterministic rules plus an LLM is the proposed method; the backend validates result coverage and source evidence. Rules-only and whole-document LLM prompts are comparison baselines. Start with source blocks and explicit context limits; add retrieval only if testing demonstrates benefit.
+- **Evaluation (selected):** Hybrid deterministic rules plus an LLM is the selected method; the backend validates result coverage and source evidence. Rules-only and whole-document LLM prompts are comparison baselines. Start with source blocks and explicit context limits; add retrieval only if testing demonstrates benefit.
 - **Provider:** OpenAI API is planned; model selection, cost and quality remain to be evaluated. Provider calls require a server-side key and internet access; the local prototype does not.
 
 Full alternative comparisons are preserved in the [first-checkpoint technology review](https://github.com/sajltaha/paper-compliance-assistant/blob/prob-period-1/docs/05_technology.md).
