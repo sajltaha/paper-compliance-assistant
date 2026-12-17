@@ -10,7 +10,7 @@ The project is under development. Available: a standalone UX demo and basic PDF/
 
 ## Planned stack
 
-Vue 3, TypeScript, Tailwind CSS, Pinia, Go, REST/JSON, OpenAI API and Docker Compose. Storage and document-parser choices are still provisional.
+Vue 3, TypeScript, Tailwind CSS, Pinia, Go, SQLite, Python, FastAPI, REST/JSON, OpenAI API and Docker Compose. SQLite is selected for the local single-user MVP. The parser library and AI model remain provisional.
 
 ## Structure
 
@@ -18,7 +18,7 @@ Vue 3, TypeScript, Tailwind CSS, Pinia, Go, REST/JSON, OpenAI API and Docker Com
 | --- | --- |
 | `frontend/` | Vue application |
 | `backend/` | Go API and application logic |
-| `ai/` | Document processing and AI evaluation |
+| `ai/` | Internal Python/FastAPI service |
 | `docs/` | Technical specifications |
 | `diagrams/` | Editable architecture diagrams |
 | `prototype/` | Standalone UX demo |
