@@ -1,0 +1,22 @@
+test_duplicate_criterion (test_hybrid.HybridTests.test_duplicate_criterion) ... ok
+test_excluded (test_hybrid.HybridTests.test_excluded) ... ok
+test_failed_extraction (test_hybrid.HybridTests.test_failed_extraction) ... ok
+test_fake_anchor (test_hybrid.HybridTests.test_fake_anchor) ... ok
+test_invalid_schema (test_hybrid.HybridTests.test_invalid_schema) ... ok
+test_invented_quote (test_hybrid.HybridTests.test_invented_quote) ... ok
+test_missing_evidence (test_hybrid.HybridTests.test_missing_evidence) ... ok
+test_no_external_without_consent (test_hybrid.HybridTests.test_no_external_without_consent) ... ok
+test_provider_refusal (test_hybrid.HybridTests.test_provider_refusal) ... ok
+test_provider_timeout (test_hybrid.HybridTests.test_provider_timeout) ... ok
+test_rule_fail_and_mock_semantic_pass (test_hybrid.HybridTests.test_rule_fail_and_mock_semantic_pass) ... ok
+test_rule_pass (test_hybrid.HybridTests.test_rule_pass) ... ok
+test_semantic_uncertainty (test_hybrid.HybridTests.test_semantic_uncertainty) ... ok
+test_unconfirmed (test_hybrid.HybridTests.test_unconfirmed) ... ok
+test_unverified_abstract_abstains (test_hybrid.HybridTests.test_unverified_abstract_abstains) ... ok
+test_wrong_criterion_id (test_hybrid.HybridTests.test_wrong_criterion_id) ... ok
+test_wrong_page (test_hybrid.HybridTests.test_wrong_page) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.002s
+
+OK
