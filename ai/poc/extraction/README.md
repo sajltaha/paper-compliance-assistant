@@ -57,3 +57,7 @@ Detailed measured outputs with hashes and parser/environment versions are record
 - No parser selection is final. Prefer a replaceable extraction adapter; agree on output contract and quality gates with Talgat before PCA-32/PCA-34/PCA-35. Do not merge this draft as a production implementation.
 
 AI assistance is recorded in `AI_USE.md`. Kaisar should reproduce and review the implementation before claiming individual delivery.
+
+## Follow-up pilot (19 December)
+
+See [advanced comparison](ADVANCED_COMPARISON.md) for the executed Docling test and the GROBID local-service attempt. The initial comparison above reflects the 17 December experiment. No final parser selection has been made.
