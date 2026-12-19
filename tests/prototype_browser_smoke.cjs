@@ -1,0 +1,42 @@
+const {chromium}=require('playwright');
+const assert=require('node:assert/strict');
+const path=require('node:path');
+const {pathToFileURL}=require('node:url');
+(async()=>{
+ const browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH||undefined,args:['--no-sandbox']});
+ try{
+  const page=await browser.newPage({viewport:{width:1280,height:900}});
+  const errors=[];page.on('pageerror',e=>errors.push(e.message));
+  const network=[];page.on('request',r=>{if(/^https?:/.test(r.url()))network.push(r.url())});
+  await page.goto(pathToFileURL(path.join(__dirname,'../prototype/index.html')).href);
+  await page.locator('#loadDemo').click();
+  await page.locator('#sourceVenue').evaluate(el=>el.closest('details').open=true);
+  await page.locator('#sourceVenue').fill('Synthetic conference');
+  await page.locator('#reviewCriteria').click();await page.locator('#confirmed').check();
+  await page.locator('#runDemo').click();assert.match(await page.locator('#error').innerText(),/consent/);
+  await page.locator('#providerConsent').check();await page.locator('#cancelConsent').click();
+  assert.equal(await page.locator('#providerConsent').isChecked(),false);
+  await page.locator('#providerConsent').check();await page.locator('#runDemo').click();
+  await page.locator('#resultsView').waitFor({state:'visible'});
+  assert.match(await page.locator('#resultFile').innerText(),/demo-run-1/);
+  assert.equal(await page.locator('#findings article').count(),5);
+  await page.locator('#showHistory').click();await page.locator('#historyView').waitFor({state:'visible'});
+  assert.equal(await page.locator('#historyList article').count(),1);
+  await page.getByRole('button',{name:'Open result'}).click();
+  assert.match(await page.locator('#resultFile').innerText(),/reopened demo/);
+  await page.locator('#recheck').click();assert.equal(await page.locator('#providerConsent').isChecked(),false);
+  assert.match(await page.locator('#fileMeta').innerText(),/No manuscript selected/);
+  assert.equal(await page.locator('#sourceVenue').inputValue(),'Synthetic conference');
+  await page.locator('#loadDemo').click();await page.locator('#reviewCriteria').click();await page.locator('#confirmed').check();await page.locator('#providerConsent').check();await page.locator('#runDemo').click();
+  await page.locator('#resultsView').waitFor({state:'visible'});
+  await page.locator('#showHistory').click();assert.equal(await page.locator('#historyList article').count(),2);
+  await page.getByRole('button',{name:'Remove demo run'}).first().click();assert.equal(await page.locator('#historyList article').count(),2);
+  await page.getByRole('button',{name:'Confirm remove demo run'}).click();assert.equal(await page.locator('#historyList article').count(),1);
+  await page.setViewportSize({width:390,height:844});
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),true,'No mobile horizontal overflow');
+  await page.locator('#historyNew').click();
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),true,'No mobile input overflow');
+  assert.deepEqual(errors,[]);assert.deepEqual(network,[]);
+  console.log('PASS: Chromium desktop and 390px mobile; consent gate and cancellation, separate run IDs, reopen without rerun, source metadata, confirmed removal, no horizontal overflow, no HTTP requests or page errors.');
+ }finally{await browser.close()}
+})().catch(e=>{console.error(e);process.exit(1)});

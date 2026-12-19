@@ -1,0 +1,2 @@
+PASS: empty input, confirmation, 5-result demo with all four statuses, export filename preservation after replacement, evidence toggle, status filter, recheck, custom-criterion abstention and file validation including stale replacements, empty files and exact byte boundaries; simulated consent, cancellation, separate run records, reopen without analysis, revised file selection and confirmed demo removal.
+Scope: JavaScript handlers in a minimal simulated DOM; not a visual browser test or AI evaluation.
