@@ -1,0 +1,17 @@
+{
+  "run_id": "pca26-synthetic-01",
+  "extraction_status": "completed",
+  "confirmed": true,
+  "abstract_complete": true,
+  "provider_consent": false,
+  "blocks": [
+    {"block_id":"b1","section":"abstract","text":"Abstract","page":1,"anchor":"pdf:1:line:1"},
+    {"block_id":"b2","section":"abstract","text":"This synthetic paper evaluates a small document processing prototype.","page":1,"anchor":"pdf:1:line:2"},
+    {"block_id":"b3","section":"limitations","text":"Limitations","page":2,"anchor":"pdf:2:line:1"},
+    {"block_id":"b4","section":"limitations","text":"Our dataset contains only five examples from one institution.","page":2,"anchor":"pdf:2:line:2"}
+  ],
+  "criteria": [
+    {"id":"c-abstract","kind":"abstract_max_words","wording":"The abstract must contain no more than 8 words.","max_words":8,"applicability":"applicable"},
+    {"id":"c-limitations","kind":"semantic","wording":"The paper must discuss at least one specific study limitation.","applicability":"applicable"}
+  ]
+}

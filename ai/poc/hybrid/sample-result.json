@@ -1,0 +1,38 @@
+{
+  "status": "completed",
+  "provider_mode": "mock",
+  "result": {
+    "run_id": "pca26-synthetic-01",
+    "findings": [
+      {
+        "criterion_id": "c-abstract",
+        "engine": "rule",
+        "status": "fail",
+        "explanation": "Verified abstract has 9 words; limit is 8.",
+        "evidence": [
+          {
+            "block_id": "b2",
+            "quote": "This synthetic paper evaluates a small document processing prototype.",
+            "page": 1
+          }
+        ],
+        "recommendation": "Shorten the abstract by at least 1 word(s)."
+      },
+      {
+        "criterion_id": "c-limitations",
+        "engine": "llm",
+        "status": "pass",
+        "explanation": "MOCK: the example describes a limitation of the dataset.",
+        "evidence": [
+          {
+            "block_id": "b4",
+            "quote": "Our dataset contains only five examples from one institution.",
+            "page": 2
+          }
+        ],
+        "recommendation": null
+      }
+    ]
+  },
+  "error": null
+}
