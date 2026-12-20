@@ -1,8 +1,7 @@
 {
   "status": "completed",
-  "provider_mode": "mock",
   "result": {
-    "run_id": "pca26-synthetic-01",
+    "run_id": "r-fixture",
     "findings": [
       {
         "criterion_id": "c-abstract",
@@ -16,13 +15,13 @@
             "page": 1
           }
         ],
-        "recommendation": "Shorten the abstract by at least 1 word(s)."
+        "recommendation": "Shorten the abstract by at least 1 word."
       },
       {
         "criterion_id": "c-limitations",
         "engine": "llm",
         "status": "pass",
-        "explanation": "MOCK: the example describes a limitation of the dataset.",
+        "explanation": "MOCK: synthetic limitation is present.",
         "evidence": [
           {
             "block_id": "b4",
@@ -34,5 +33,14 @@
       }
     ]
   },
-  "error": null
+  "metadata": {
+    "provider_mode": "mock",
+    "provider": null,
+    "model": null,
+    "prompt_version": "pca26-semantic-v1",
+    "schema_version": "v1",
+    "input_tokens": null,
+    "output_tokens": null,
+    "elapsed_ms": null
+  }
 }
