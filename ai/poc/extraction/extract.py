@@ -9,6 +9,7 @@ from importlib.metadata import version
 from pathlib import Path
 
 import pdfplumber
+from pypdf import PdfReader
 
 MAX_BYTES = 20 * 1024 * 1024
 HEADINGS = {
@@ -64,7 +65,7 @@ def _lines(page):
     return ordered, True
 
 
-def extract_pdf(path: Path) -> dict:
+def extract_pdf(path: Path, *, document_id: str | None = None) -> dict:
     blocks = []
     warnings = ["Text-only PoC: layout, table structure and OCR are not verified."]
     try:
@@ -76,6 +77,10 @@ def extract_pdf(path: Path) -> dict:
             raise ExtractionError("INVALID_DOCUMENT: expected a PDF signature")
         sha = hashlib.sha256(raw).hexdigest()
         from io import BytesIO
+        # A reader can open an encrypted PDF with an empty user password.
+        # Inspect the encryption flag before any text extraction.
+        if PdfReader(BytesIO(raw), strict=True).is_encrypted:
+            raise ExtractionError("INVALID_DOCUMENT: encrypted PDF")
         section = "unknown"
         with pdfplumber.open(BytesIO(raw)) as pdf:
             if not pdf.pages:
@@ -100,10 +105,13 @@ def extract_pdf(path: Path) -> dict:
         if not blocks:
             raise ExtractionError("EXTRACTION_FAILED: no text blocks")
         return {
+            **({"document_id": document_id} if document_id is not None else {}),
             "extraction_status": "completed",
             "document_hash": sha,
             "parser": {"name": "pdfplumber", "version": version("pdfplumber")},
             "blocks": blocks,
+            # A heading heuristic cannot verify complete abstract boundaries.
+            "quality": {"abstract_complete": False},
             "warnings": warnings,
         }
     except ExtractionError as exc:
@@ -124,8 +132,9 @@ def extract_pdf(path: Path) -> dict:
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("pdf", type=Path)
+    parser.add_argument("--document-id", help="Optional Go-generated ID for a v1-shaped success sample")
     args = parser.parse_args()
-    result = extract_pdf(args.pdf)
+    result = extract_pdf(args.pdf, document_id=args.document_id)
     print(json.dumps(result, indent=2, ensure_ascii=False))
     return 0 if result["extraction_status"] == "completed" else 1
 
