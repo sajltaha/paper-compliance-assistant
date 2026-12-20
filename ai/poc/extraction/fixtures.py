@@ -3,6 +3,7 @@ from pathlib import Path
 from reportlab.pdfgen import canvas
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.utils import ImageReader
+from reportlab.lib.pdfencrypt import StandardEncryption
 from PIL import Image, ImageDraw
 
 EXPECTED = {
@@ -59,6 +60,10 @@ def generate(directory: Path):
     c = canvas.Canvas(str(directory / "encrypted.pdf"), pagesize=A4, invariant=True,
                       encrypt="synthetic-password")
     c.drawString(50, 750, "Synthetic encrypted content.")
+    c.save()
+    c = canvas.Canvas(str(directory / "encrypted-empty-password.pdf"), pagesize=A4, invariant=True,
+                      encrypt=StandardEncryption("", ownerPassword="synthetic-owner"))
+    c.drawString(50, 750, "Readable with an empty opening password, but encrypted.")
     c.save()
     (directory / "corrupt.pdf").write_bytes(b"%PDF-1.7\nnot a valid document")
     (directory / "wrong-type.pdf").write_text("Not a PDF", encoding="utf-8")
