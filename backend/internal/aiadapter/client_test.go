@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
+	"fmt"
 	"net/http"
 	"net/http/httptest"
 	"os"
@@ -345,5 +346,80 @@ func TestRedirectIsNotFollowed(t *testing.T) {
 	}
 	if calls.Load() != 1 {
 		t.Fatal("client followed an unexpected redirect")
+	}
+}
+
+// Exercise every v1 code, both retryable values and a mismatched HTTP status.
+// Check the public adapter behavior, not only the classification helper.
+func TestServiceErrorContract(t *testing.T) {
+	cases := readFixtures(t)
+	input, _ := inputFromFixture(t, cases, "evaluate")
+	policies := []struct {
+		code       string
+		status     int
+		allowFalse bool
+		allowTrue  bool
+	}{
+		{"INVALID_REQUEST", 400, true, false},
+		{"CONSENT_INVALID", 403, true, false},
+		{"NOT_FOUND", 404, true, false},
+		{"CONSENT_REQUIRED", 409, true, false},
+		{"CRITERIA_NOT_CONFIRMED", 409, true, false},
+		{"RESOURCE_IN_USE", 409, true, false},
+		{"FILE_TOO_LARGE", 413, true, false},
+		{"INPUT_LIMIT_EXCEEDED", 413, true, false},
+		{"UNSUPPORTED_FORMAT", 415, true, false},
+		{"INVALID_DOCUMENT", 422, true, false},
+		{"EXTRACTION_FAILED", 422, true, false},
+		{"PROVIDER_RATE_LIMIT", 429, true, true},
+		{"PROVIDER_REFUSED", 502, true, false},
+		{"INVALID_RESULT", 502, true, false},
+		{"PROVIDER_FAILURE", 502, true, true},
+		{"AI_SERVICE_UNAVAILABLE", 503, true, true},
+		{"STORAGE_FAILURE", 503, true, true},
+		{"PROVIDER_TIMEOUT", 504, false, true},
+		{"SERVICE_TIMEOUT", 504, false, true},
+		{"UNKNOWN_CODE", 502, false, false},
+	}
+	for _, policy := range policies {
+		wrongStatus := http.StatusBadRequest
+		if policy.status == wrongStatus {
+			wrongStatus = http.StatusBadGateway
+		}
+		for _, status := range []int{policy.status, wrongStatus} {
+			for _, retryable := range []bool{false, true} {
+				t.Run(fmt.Sprintf("%s/%d/retryable=%t", policy.code, status, retryable), func(t *testing.T) {
+					allowedFlag := policy.allowFalse
+					if retryable {
+						allowedFlag = policy.allowTrue
+					}
+					wantValid := status == policy.status && allowedFlag
+					body, err := json.Marshal(errorEnvelope{Error: remoteError{
+						Code: policy.code, Message: "synthetic upstream failure", Retryable: retryable,
+					}})
+					if err != nil {
+						t.Fatal(err)
+					}
+					var calls atomic.Int32
+					client := makeClient(t, func(w http.ResponseWriter, r *http.Request) {
+						calls.Add(1)
+						respond(status, body)(w, r)
+					}, time.Second)
+					output, err := client.Evaluate(context.Background(), input)
+					var typed *ServiceError
+					if wantValid {
+						if !errors.As(err, &typed) || typed.Code != policy.code ||
+							typed.HTTPStatus != status || typed.Retryable != retryable {
+							t.Fatalf("expected matching typed error, got %v", err)
+						}
+					} else if !errors.Is(err, ErrInvalidResult) || errors.As(err, &typed) {
+						t.Fatalf("expected rejected error envelope, got %v", err)
+					}
+					if output.Status != "" || calls.Load() != 1 {
+						t.Fatal("failure must return no successful result and exactly one attempt")
+					}
+				})
+			}
+		}
 	}
 }

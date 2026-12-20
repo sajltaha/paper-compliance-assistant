@@ -232,8 +232,11 @@ func decodeServiceError(status int, data []byte) error {
 		return fmt.Errorf("%w: malformed error envelope", ErrInvalidResult)
 	}
 	var envelope errorEnvelope
-	if err := decodeStrict(data, &envelope); err != nil || !knownErrorCode(envelope.Error.Code) || !nonblank(envelope.Error.Message) {
+	if err := decodeStrict(data, &envelope); err != nil || !nonblank(envelope.Error.Message) {
 		return fmt.Errorf("%w: malformed error envelope", ErrInvalidResult)
+	}
+	if !validServiceError(status, envelope.Error.Code, envelope.Error.Retryable) {
+		return fmt.Errorf("%w: inconsistent error code, HTTP status or retryability", ErrInvalidResult)
 	}
 	return &ServiceError{
 		HTTPStatus: status,

@@ -5,6 +5,7 @@ import (
 	"encoding/hex"
 	"encoding/json"
 	"fmt"
+	"net/http"
 	"strings"
 )
 
@@ -238,13 +239,35 @@ func validateResult(input EvaluateRequest, output EvaluateResponse) error {
 	return nil
 }
 
-func knownErrorCode(code string) bool {
+// validServiceError enforces the v1 error table. Conditional retryability
+// is reported by the service only for transient failures; the client cannot
+// determine their cause from HTTP alone. This validates the flag, not retry execution.
+func validServiceError(status int, code string, retryable bool) bool {
 	switch code {
-	case "INVALID_REQUEST", "CONSENT_INVALID", "NOT_FOUND", "CONSENT_REQUIRED", "CRITERIA_NOT_CONFIRMED", "RESOURCE_IN_USE",
-		"FILE_TOO_LARGE", "INPUT_LIMIT_EXCEEDED", "UNSUPPORTED_FORMAT", "INVALID_DOCUMENT", "EXTRACTION_FAILED",
-		"PROVIDER_RATE_LIMIT", "PROVIDER_REFUSED", "INVALID_RESULT", "PROVIDER_FAILURE", "AI_SERVICE_UNAVAILABLE",
-		"STORAGE_FAILURE", "PROVIDER_TIMEOUT", "SERVICE_TIMEOUT":
-		return true
+	case "INVALID_REQUEST":
+		return status == http.StatusBadRequest && !retryable
+	case "CONSENT_INVALID":
+		return status == http.StatusForbidden && !retryable
+	case "NOT_FOUND":
+		return status == http.StatusNotFound && !retryable
+	case "CONSENT_REQUIRED", "CRITERIA_NOT_CONFIRMED", "RESOURCE_IN_USE":
+		return status == http.StatusConflict && !retryable
+	case "FILE_TOO_LARGE", "INPUT_LIMIT_EXCEEDED":
+		return status == http.StatusRequestEntityTooLarge && !retryable
+	case "UNSUPPORTED_FORMAT":
+		return status == http.StatusUnsupportedMediaType && !retryable
+	case "INVALID_DOCUMENT", "EXTRACTION_FAILED":
+		return status == http.StatusUnprocessableEntity && !retryable
+	case "PROVIDER_RATE_LIMIT":
+		return status == http.StatusTooManyRequests
+	case "PROVIDER_REFUSED", "INVALID_RESULT":
+		return status == http.StatusBadGateway && !retryable
+	case "PROVIDER_FAILURE":
+		return status == http.StatusBadGateway
+	case "AI_SERVICE_UNAVAILABLE", "STORAGE_FAILURE":
+		return status == http.StatusServiceUnavailable
+	case "PROVIDER_TIMEOUT", "SERVICE_TIMEOUT":
+		return status == http.StatusGatewayTimeout && retryable
 	default:
 		return false
 	}
