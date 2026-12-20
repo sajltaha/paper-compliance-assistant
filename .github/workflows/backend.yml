@@ -26,6 +26,8 @@ jobs:
           go-version-file: backend/go.mod
           cache-dependency-path: backend/go.mod
       - name: Format check
-        run: test -z "$(gofmt -l .)"
+        run: |
+          gofmt -d .
+          test -z "$(gofmt -l .)"
       - name: Unit tests
         run: go test ./...
