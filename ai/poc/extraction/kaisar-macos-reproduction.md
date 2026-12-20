@@ -56,3 +56,15 @@ Observed adapter text (all anchors reported from TEI coordinates):
 The common preflight rejected the six negative files before invoking GROBID. Thus GROBID failure handling was not separately tested. The three small synthetic fixtures are not representative scientific manuscripts, and the adapter intentionally omits non-selected TEI elements; missing tokens do not establish that GROBID's raw TEI lacks them. Timings include emulator/service overhead and possible cold initialization, not comparable benchmark results.
 
 Across the same three readable fixture labels, exact token-order matches were pypdf 2/3, pdfplumber+heuristic 3/3, Docling 2/3 (previous assisted Linux run), and the selected GROBID TEI adapter 0/3 (this macOS run). The temporary pdfplumber test adapter is still justified for this controlled pilot, not a final parser choice. Test real rights-cleared scientific PDFs, inspect raw TEI and discuss with Talgat before MTR.
+
+## Post-review regression reproduction (20 December 2026)
+
+Kaisar fetched PR #11 and checked out tested commit `1336481edde0f3b2e7a43dede2165e26a9cf8662` in detached HEAD. He activated the existing local venv and ran `python -m unittest -v`. All 12 tests passed (0.035 s reported by unittest), including `test_encrypted_empty_password` and `test_v1_success_shape_and_conservative_quality`. The student ran only the revised unit suite on this checkout; earlier parser comparison and GROBID diagnostic remain separate historical runs.
+
+```text
+Ran 12 tests in 0.035s
+
+OK
+```
+
+Source: student-supplied terminal output on the MacBook Air. Peer re-review and joint checkpoint approval remain pending.
