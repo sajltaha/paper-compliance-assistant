@@ -1,0 +1,75 @@
+{
+  "run_id": "r-fixture",
+  "document_id": "d-fixture",
+  "document_hash": "1111111111111111111111111111111111111111111111111111111111111111",
+  "extraction_status": "completed",
+  "quality": {
+    "abstract_complete": true
+  },
+  "blocks": [
+    {
+      "block_id": "b1",
+      "section": "abstract",
+      "text": "Abstract",
+      "page": 1,
+      "anchor": "pdf:1:line:1"
+    },
+    {
+      "block_id": "b2",
+      "section": "abstract",
+      "text": "This synthetic paper evaluates a small document processing prototype.",
+      "page": 1,
+      "anchor": "pdf:1:line:2"
+    },
+    {
+      "block_id": "b3",
+      "section": "limitations",
+      "text": "Limitations",
+      "page": 2,
+      "anchor": "pdf:2:line:1"
+    },
+    {
+      "block_id": "b4",
+      "section": "limitations",
+      "text": "Our dataset contains only five examples from one institution.",
+      "page": 2,
+      "anchor": "pdf:2:line:2"
+    }
+  ],
+  "criteria_set_id": "cs-fixture",
+  "version": 1,
+  "confirmed": true,
+  "criteria": [
+    {
+      "id": "c-abstract",
+      "wording": "The abstract must contain no more than 8 words.",
+      "kind": "abstract_max_words",
+      "max_words": 8,
+      "modality": "mandatory",
+      "applicability": "applicable",
+      "priority": "Must",
+      "source_ref": {
+        "block_id": "s1",
+        "quote": "The abstract must contain no more than 8 words."
+      }
+    },
+    {
+      "id": "c-limitations",
+      "wording": "The paper must discuss at least one specific study limitation.",
+      "kind": "semantic",
+      "max_words": null,
+      "modality": "mandatory",
+      "applicability": "applicable",
+      "priority": "Must",
+      "source_ref": {
+        "block_id": "s2",
+        "quote": "The paper must discuss at least one specific study limitation."
+      }
+    }
+  ],
+  "provider_mode": "mock",
+  "provider": null,
+  "model": null,
+  "input_hash": null,
+  "consent": null
+}

@@ -1,0 +1,46 @@
+{
+  "status": "completed",
+  "result": {
+    "run_id": "r-fixture",
+    "findings": [
+      {
+        "criterion_id": "c-abstract",
+        "engine": "rule",
+        "status": "fail",
+        "explanation": "Verified abstract has 9 words; limit is 8.",
+        "evidence": [
+          {
+            "block_id": "b2",
+            "quote": "This synthetic paper evaluates a small document processing prototype.",
+            "page": 1
+          }
+        ],
+        "recommendation": "Shorten the abstract by at least 1 word."
+      },
+      {
+        "criterion_id": "c-limitations",
+        "engine": "llm",
+        "status": "pass",
+        "explanation": "MOCK: synthetic limitation is present.",
+        "evidence": [
+          {
+            "block_id": "b4",
+            "quote": "Our dataset contains only five examples from one institution.",
+            "page": 2
+          }
+        ],
+        "recommendation": null
+      }
+    ]
+  },
+  "metadata": {
+    "provider_mode": "mock",
+    "provider": null,
+    "model": null,
+    "prompt_version": "pca26-semantic-v1",
+    "schema_version": "v1",
+    "input_tokens": null,
+    "output_tokens": null,
+    "elapsed_ms": null
+  }
+}
