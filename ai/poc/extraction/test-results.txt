@@ -13,3 +13,22 @@ test_wrong_type (test_extract.ExtractionTests.test_wrong_type) ... ok
 Ran 10 tests in 0.079s
 
 OK
+
+--- 20 December review fix (assisted Linux/Python 3.12.16) ---
+test_blank (test_extract.ExtractionTests.test_blank) ... ok
+test_corrupt (test_extract.ExtractionTests.test_corrupt) ... ok
+test_encrypted (test_extract.ExtractionTests.test_encrypted) ... ok
+test_encrypted_empty_password (test_extract.ExtractionTests.test_encrypted_empty_password) ... ok
+test_image_only_scan (test_extract.ExtractionTests.test_image_only_scan) ... ok
+test_mixed (test_extract.ExtractionTests.test_mixed) ... ok
+test_stable_identifiers (test_extract.ExtractionTests.test_stable_identifiers) ... ok
+test_table_text_not_structure (test_extract.ExtractionTests.test_table_text_not_structure) ... ok
+test_two_column_reading_order (test_extract.ExtractionTests.test_two_column_reading_order) ... ok
+test_two_pages_and_real_anchors (test_extract.ExtractionTests.test_two_pages_and_real_anchors) ... ok
+test_v1_success_shape_and_conservative_quality (test_extract.ExtractionTests.test_v1_success_shape_and_conservative_quality) ... ok
+test_wrong_type (test_extract.ExtractionTests.test_wrong_type) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.044s
+
+OK
