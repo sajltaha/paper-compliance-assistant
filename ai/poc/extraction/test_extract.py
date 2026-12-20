@@ -27,6 +27,13 @@ class ExtractionTests(unittest.TestCase):
             self.assertEqual(b["block_id"], f"b{i}")
             self.assertTrue(b["anchor"].startswith(f"pdf:{b['page']}:"))
 
+    def test_v1_success_shape_and_conservative_quality(self):
+        result = extract_pdf(self.root / "single.pdf", document_id="d-test")
+        self.assertEqual(set(result), {"document_id", "extraction_status", "document_hash",
+                                       "parser", "blocks", "quality", "warnings"})
+        self.assertEqual(result["document_id"], "d-test")
+        self.assertEqual(result["quality"], {"abstract_complete": False})
+
     def test_stable_identifiers(self):
         path = self.root / "single.pdf"
         self.assertEqual(extract_pdf(path), extract_pdf(path))
@@ -57,6 +64,15 @@ class ExtractionTests(unittest.TestCase):
 
     def test_encrypted(self):
         self.assert_failure("encrypted.pdf")
+
+    def test_encrypted_empty_password(self):
+        from pypdf import PdfReader
+        path = self.root / "encrypted-empty-password.pdf"
+        reader = PdfReader(path)
+        self.assertTrue(reader.is_encrypted)
+        self.assertIn("Readable", reader.pages[0].extract_text())
+        self.assert_failure(path.name)
+        self.assertEqual(extract_pdf(path)["error"]["code"], "INVALID_DOCUMENT")
 
     def test_wrong_type(self):
         self.assert_failure("wrong-type.pdf")
