@@ -1,0 +1,66 @@
+{
+  "candidate": "docling",
+  "parser_version": "2.159.1",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.16",
+  "rows": [
+    {
+      "fixture": "blank.pdf",
+      "sha256": "226bdbe274d3222c3ed276db4f6736d457282e01abf7982629360f7b4f1ad77b",
+      "status": "preflight_rejected",
+      "candidate_invoked": false
+    },
+    {
+      "fixture": "columns.pdf",
+      "sha256": "933bd9b3f40302fea8bda664eee08bd6d615a5580279e1db891ae2699660bcdb",
+      "status": "candidate_error",
+      "candidate_invoked": true,
+      "error": "ImportError: Using SOCKS proxy, but the 'socksio' package is not installed. Make sure to install httpx using `pip install httpx[socks]`."
+    },
+    {
+      "fixture": "corrupt.pdf",
+      "sha256": "b10ea60f1ed4b46ff0107cc855e24769d9a24ea8f9c2c34ccee5a52ef60c417c",
+      "status": "preflight_rejected",
+      "candidate_invoked": false
+    },
+    {
+      "fixture": "encrypted.pdf",
+      "sha256": "152c4e4e6b2568ee58873d01a90e04e5c297262b88b7ccd71ca31ca5e5f69074",
+      "status": "preflight_rejected",
+      "candidate_invoked": false
+    },
+    {
+      "fixture": "mixed.pdf",
+      "sha256": "1719c897e3fdfdea0b734a6632fc51d95a64f56394c64f02cc5463c374d12f30",
+      "status": "preflight_rejected",
+      "candidate_invoked": false
+    },
+    {
+      "fixture": "scan.pdf",
+      "sha256": "0367beaeac189aeb09c6a2cda3fa036e5fd5313b45d398300c065e460750671b",
+      "status": "preflight_rejected",
+      "candidate_invoked": false
+    },
+    {
+      "fixture": "single.pdf",
+      "sha256": "650ba96af53a2ca6bc591205254d3df13739c6d19cbe64c67cb43bb51b960b4f",
+      "status": "candidate_error",
+      "candidate_invoked": true,
+      "error": "ImportError: Using SOCKS proxy, but the 'socksio' package is not installed. Make sure to install httpx using `pip install httpx[socks]`."
+    },
+    {
+      "fixture": "table.pdf",
+      "sha256": "e1bcbd82675fc6b1d977146e167732ca0715e0cb1fd6078fa56773ce2438c0a3",
+      "status": "candidate_error",
+      "candidate_invoked": true,
+      "error": "ImportError: Using SOCKS proxy, but the 'socksio' package is not installed. Make sure to install httpx using `pip install httpx[socks]`."
+    },
+    {
+      "fixture": "wrong-type.pdf",
+      "sha256": "f1b0e0f8af56ec8cac50fdf369909c8b8da9eca070c221f925b4064b46ad2950",
+      "status": "preflight_rejected",
+      "candidate_invoked": false
+    }
+  ],
+  "wall_elapsed_ms": 3081.3
+}

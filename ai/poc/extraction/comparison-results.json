@@ -1,0 +1,283 @@
+{
+  "environment": {
+    "python": "3.12.16",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "pypdf": "6.21.4",
+    "pdfplumber": "0.11.9",
+    "reportlab": "4.4.10"
+  },
+  "rows": [
+    {
+      "fixture": "blank.pdf",
+      "fixture_sha256": "226bdbe274d3222c3ed276db4f6736d457282e01abf7982629360f7b4f1ad77b",
+      "parser": "pypdf",
+      "status": "failed",
+      "exact_token_order": null,
+      "all_expected_tokens": null,
+      "pages": [],
+      "anchors": [],
+      "blocks": 0,
+      "elapsed_ms_single_run": 0.91
+    },
+    {
+      "fixture": "blank.pdf",
+      "fixture_sha256": "226bdbe274d3222c3ed276db4f6736d457282e01abf7982629360f7b4f1ad77b",
+      "parser": "pdfplumber+heuristic",
+      "status": "failed",
+      "exact_token_order": null,
+      "all_expected_tokens": null,
+      "pages": [],
+      "anchors": [],
+      "blocks": 0,
+      "elapsed_ms_single_run": 1.49
+    },
+    {
+      "fixture": "columns.pdf",
+      "fixture_sha256": "933bd9b3f40302fea8bda664eee08bd6d615a5580279e1db891ae2699660bcdb",
+      "parser": "pypdf",
+      "status": "completed",
+      "exact_token_order": false,
+      "all_expected_tokens": true,
+      "pages": [
+        1
+      ],
+      "anchors": [
+        "pdf:1"
+      ],
+      "blocks": 1,
+      "elapsed_ms_single_run": 0.94
+    },
+    {
+      "fixture": "columns.pdf",
+      "fixture_sha256": "933bd9b3f40302fea8bda664eee08bd6d615a5580279e1db891ae2699660bcdb",
+      "parser": "pdfplumber+heuristic",
+      "status": "completed",
+      "exact_token_order": true,
+      "all_expected_tokens": true,
+      "pages": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "anchors": [
+        "pdf:1:line:1",
+        "pdf:1:line:2",
+        "pdf:1:line:3",
+        "pdf:1:line:4",
+        "pdf:1:line:5"
+      ],
+      "blocks": 5,
+      "elapsed_ms_single_run": 3.93
+    },
+    {
+      "fixture": "corrupt.pdf",
+      "fixture_sha256": "b10ea60f1ed4b46ff0107cc855e24769d9a24ea8f9c2c34ccee5a52ef60c417c",
+      "parser": "pypdf",
+      "status": "failed",
+      "exact_token_order": null,
+      "all_expected_tokens": null,
+      "pages": [],
+      "anchors": [],
+      "blocks": 0,
+      "elapsed_ms_single_run": 0.04
+    },
+    {
+      "fixture": "corrupt.pdf",
+      "fixture_sha256": "b10ea60f1ed4b46ff0107cc855e24769d9a24ea8f9c2c34ccee5a52ef60c417c",
+      "parser": "pdfplumber+heuristic",
+      "status": "failed",
+      "exact_token_order": null,
+      "all_expected_tokens": null,
+      "pages": [],
+      "anchors": [],
+      "blocks": 0,
+      "elapsed_ms_single_run": 0.08
+    },
+    {
+      "fixture": "encrypted.pdf",
+      "fixture_sha256": "152c4e4e6b2568ee58873d01a90e04e5c297262b88b7ccd71ca31ca5e5f69074",
+      "parser": "pypdf",
+      "status": "failed",
+      "exact_token_order": null,
+      "all_expected_tokens": null,
+      "pages": [],
+      "anchors": [],
+      "blocks": 0,
+      "elapsed_ms_single_run": 1.52
+    },
+    {
+      "fixture": "encrypted.pdf",
+      "fixture_sha256": "152c4e4e6b2568ee58873d01a90e04e5c297262b88b7ccd71ca31ca5e5f69074",
+      "parser": "pdfplumber+heuristic",
+      "status": "failed",
+      "exact_token_order": null,
+      "all_expected_tokens": null,
+      "pages": [],
+      "anchors": [],
+      "blocks": 0,
+      "elapsed_ms_single_run": 0.39
+    },
+    {
+      "fixture": "mixed.pdf",
+      "fixture_sha256": "1719c897e3fdfdea0b734a6632fc51d95a64f56394c64f02cc5463c374d12f30",
+      "parser": "pypdf",
+      "status": "failed",
+      "exact_token_order": null,
+      "all_expected_tokens": null,
+      "pages": [],
+      "anchors": [],
+      "blocks": 0,
+      "elapsed_ms_single_run": 1.17
+    },
+    {
+      "fixture": "mixed.pdf",
+      "fixture_sha256": "1719c897e3fdfdea0b734a6632fc51d95a64f56394c64f02cc5463c374d12f30",
+      "parser": "pdfplumber+heuristic",
+      "status": "failed",
+      "exact_token_order": null,
+      "all_expected_tokens": null,
+      "pages": [],
+      "anchors": [],
+      "blocks": 0,
+      "elapsed_ms_single_run": 24.5
+    },
+    {
+      "fixture": "scan.pdf",
+      "fixture_sha256": "0367beaeac189aeb09c6a2cda3fa036e5fd5313b45d398300c065e460750671b",
+      "parser": "pypdf",
+      "status": "failed",
+      "exact_token_order": null,
+      "all_expected_tokens": null,
+      "pages": [],
+      "anchors": [],
+      "blocks": 0,
+      "elapsed_ms_single_run": 0.91
+    },
+    {
+      "fixture": "scan.pdf",
+      "fixture_sha256": "0367beaeac189aeb09c6a2cda3fa036e5fd5313b45d398300c065e460750671b",
+      "parser": "pdfplumber+heuristic",
+      "status": "failed",
+      "exact_token_order": null,
+      "all_expected_tokens": null,
+      "pages": [],
+      "anchors": [],
+      "blocks": 0,
+      "elapsed_ms_single_run": 2.37
+    },
+    {
+      "fixture": "single.pdf",
+      "fixture_sha256": "650ba96af53a2ca6bc591205254d3df13739c6d19cbe64c67cb43bb51b960b4f",
+      "parser": "pypdf",
+      "status": "completed",
+      "exact_token_order": true,
+      "all_expected_tokens": true,
+      "pages": [
+        1,
+        2
+      ],
+      "anchors": [
+        "pdf:1",
+        "pdf:2"
+      ],
+      "blocks": 2,
+      "elapsed_ms_single_run": 1.59
+    },
+    {
+      "fixture": "single.pdf",
+      "fixture_sha256": "650ba96af53a2ca6bc591205254d3df13739c6d19cbe64c67cb43bb51b960b4f",
+      "parser": "pdfplumber+heuristic",
+      "status": "completed",
+      "exact_token_order": true,
+      "all_expected_tokens": true,
+      "pages": [
+        1,
+        1,
+        1,
+        1,
+        2,
+        2
+      ],
+      "anchors": [
+        "pdf:1:line:1",
+        "pdf:1:line:2",
+        "pdf:1:line:3",
+        "pdf:1:line:4",
+        "pdf:2:line:1",
+        "pdf:2:line:2"
+      ],
+      "blocks": 6,
+      "elapsed_ms_single_run": 3.83
+    },
+    {
+      "fixture": "table.pdf",
+      "fixture_sha256": "e1bcbd82675fc6b1d977146e167732ca0715e0cb1fd6078fa56773ce2438c0a3",
+      "parser": "pypdf",
+      "status": "completed",
+      "exact_token_order": true,
+      "all_expected_tokens": true,
+      "pages": [
+        1
+      ],
+      "anchors": [
+        "pdf:1"
+      ],
+      "blocks": 1,
+      "elapsed_ms_single_run": 0.8
+    },
+    {
+      "fixture": "table.pdf",
+      "fixture_sha256": "e1bcbd82675fc6b1d977146e167732ca0715e0cb1fd6078fa56773ce2438c0a3",
+      "parser": "pdfplumber+heuristic",
+      "status": "completed",
+      "exact_token_order": true,
+      "all_expected_tokens": true,
+      "pages": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "anchors": [
+        "pdf:1:line:1",
+        "pdf:1:line:2",
+        "pdf:1:line:3",
+        "pdf:1:line:4",
+        "pdf:1:line:5",
+        "pdf:1:line:6",
+        "pdf:1:line:7"
+      ],
+      "blocks": 7,
+      "elapsed_ms_single_run": 2.46
+    },
+    {
+      "fixture": "wrong-type.pdf",
+      "fixture_sha256": "f1b0e0f8af56ec8cac50fdf369909c8b8da9eca070c221f925b4064b46ad2950",
+      "parser": "pypdf",
+      "status": "failed",
+      "exact_token_order": null,
+      "all_expected_tokens": null,
+      "pages": [],
+      "anchors": [],
+      "blocks": 0,
+      "elapsed_ms_single_run": 0.02
+    },
+    {
+      "fixture": "wrong-type.pdf",
+      "fixture_sha256": "f1b0e0f8af56ec8cac50fdf369909c8b8da9eca070c221f925b4064b46ad2950",
+      "parser": "pdfplumber+heuristic",
+      "status": "failed",
+      "exact_token_order": null,
+      "all_expected_tokens": null,
+      "pages": [],
+      "anchors": [],
+      "blocks": 0,
+      "elapsed_ms_single_run": 0.06
+    }
+  ]
+}
