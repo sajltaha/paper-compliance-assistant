@@ -6,7 +6,7 @@ Astana IT University · Software Engineering
 
 ## Status
 
-The project is under development. Available: a standalone UX demo and basic PDF/DOCX intake validation in Go. The demo uses synthetic data; document extraction, the API, the Vue application and AI evaluation are not implemented yet.
+PA2 design and proof-of-concept stage: standalone UX demo, basic PDF/DOCX intake validation in Go, offline Go evaluation adapter, PDF text extraction PoC, and rule-based/mock semantic evaluation. These are tested separately; the integrated Vue/Go/FastAPI application, SQLite persistence and live OpenAI integration are still planned.
 
 ## Planned stack
 
@@ -34,11 +34,11 @@ cd backend
 go test ./...
 ```
 
-Use Node.js 22+ and Go 1.23+. The prototype tests use a simulated DOM; the Go tests cover document intake, not the complete application.
+Use Node.js 22+ and Go 1.23+. The prototype tests use a simulated DOM; the Go tests cover document intake and the offline evaluation adapter, not the complete application. Python PoC reproduction: [Extraction](ai/poc/extraction/README.md) · [Hybrid evaluation](ai/poc/hybrid/README.md).
 
 ## Documentation
 
-[Requirements](docs/06_requirements.md) · [Architecture](docs/07_architecture.md) · [API contract](docs/API_CONTRACT.md) · [Evaluation plan](docs/09_evaluation.md)
+[Requirements](docs/06_requirements.md) · [Architecture](docs/07_architecture.md) · [API contract](docs/API_CONTRACT.md) · [Evaluation plan](docs/09_evaluation.md) · [Project plan](docs/08_project_plan.md)
 
 ## Team
 
