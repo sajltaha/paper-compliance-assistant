@@ -81,6 +81,26 @@ The standards guide the work but do not establish compliance or certification; t
 | [ISO/IEC/IEEE 42010:2022](https://www.iso.org/standard/74393.html) | Architecture description for relevant stakeholder concerns and related views. | Context/use-case, component, deployment, sequence and ER diagrams with decision rationale; no claim of conforming to every requirement of the standard. |
 | [ISO/IEC 25010:2023](https://www.iso.org/standard/78176.html) | Product quality considerations: functional suitability, performance, reliability, security and usability-related interaction. | NFR01–NFR08 and planned T13–T20; actual quality metrics require implementation and evaluation. |
 
+
+### Kazakhstan applicability (post-PA2 review)
+
+The [Law of the Republic of Kazakhstan on Standardization, Article 26](https://old.adilet.zan.kz/rus/docs/Z1800000183) generally treats standards as voluntary unless required by legislation. These national references supplement the international engineering guidance above; no formal adoption, certification or clause-by-clause conformity is claimed. Public catalogue descriptions were checked; full national standard texts were not audited.
+
+| National reference | Practical application | Existing implementation gate/evidence |
+| --- | --- | --- |
+| [ST RK ISO/IEC/IEEE 42010-2016](https://new-shop.ksm.kz/catalog/?PAGEN_1=195&page=161&view=table) (architecture description; listed as active in KazStandard) | Document architecture views, interfaces and decisions. Keep the international 2022 reference as well; editions are not interchangeable. | PCA-25: six diagrams, ADRs and API contract; update as implementation evolves. |
+| [ST RK 34.015-2002](https://new-shop.ksm.kz/catalog/document/898/) (technical assignment for automated systems) | Cross-check the scope, purpose, requirements, implementation and acceptance evidence when assembling the diploma technical assignment; the existing SRS is not asserted to be a formally compliant technical assignment. | PCA-23/29/49: SRS, traceability, plan, final technical documentation. |
+| [ST RK ISO/IEC 23894-2025](https://new-shop.ksm.kz/catalog/document/76782/) (AI risk management; effective 1 January 2026) | Identify and review hallucination, unsupported evidence, privacy, prompt injection, model errors and cost risks throughout the lifecycle. | PCA-29/42/46/48: risk register, risk controls, benchmark and residual risks. |
+| [ST RK 4011-2025](https://new-shop.ksm.kz/catalog/document/76779/) (secure software development; effective 1 January 2026) | Secure file processing, secret management, dependency/update review, vulnerability remediation and security regression tests. | PCA-33/39/43/46/47: bounded input, private files, server credentials, consent, security/integration tests. |
+
+No verified national adoption of the exact ISO/IEC/IEEE 29148:2018 or ISO/IEC 25010:2023 editions was identified in this public review. Do not mislabel Russian national GOST R documents as Kazakhstan standards.
+
+### Legal and privacy design considerations
+
+- [Kazakhstan Law on Artificial Intelligence No. 230-VIII (17 November 2025)](https://old.adilet.zan.kz/rus/docs/Z2500000230), particularly Articles 15, 18 and 21: retain risk and technical documentation, ensure reliable operation, provide clear user information and terms before use, and identify AI-assisted findings. Preserve rule/mock/LLM provenance in structured results and display it in the UI. The MVP is advisory and never decides publication acceptance. Verify the applicable risk category and current implementing rules before any external/public deployment; do not claim legal compliance or formal classification. The legal definition of synthetic outputs is narrower than all AI-generated text; explicit provenance is a precaution, not a claim that all recommendations require statutory synthetic-content marking.
+- [Kazakhstan Law on Personal Data and Their Protection No. 94-V, Articles 7, 12 and 16](https://old.adilet.zan.kz/rus/docs/Z1300000094): local data storage in Kazakhstan where applicable, lawful processing grounds and assessment of cross-border transfers. For external normalization/evaluation, minimize and de-identify inputs where feasible (names, email addresses, affiliations and other identifying or confidential content), use rights-cleared data, show the exact payload/provider/operation and obtain the existing scoped consent. The uploader's consent alone does not necessarily establish a lawful basis for every third party's data. Block restricted, confidential or otherwise unauthorized content from external processing; retain local/mock options. Verify provider processing/retention, authorization and cross-border conditions before live real-data tests. No personal source text or secrets in Git/diagnostic logs.
+- These are implementation and release acceptance safeguards, not an assertion that the current offline PoCs implement them. Map the checks to FR12/T12, NFR03/T15 and PCA-39/42/43/46/47; revise the requirements/test specification during implementation if necessary. No change to monorepo, SQLite, internal FastAPI or hybrid evaluation decisions.
+
 ## Technical risks
 
 | Risk | Impact | Mitigation and owner |
