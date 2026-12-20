@@ -19,6 +19,15 @@ Source: Capstone syllabus, independent-study schedule and assessment criteria (w
 
 Must scope: one local user; one English text-based PDF/DOCX paper; source text or attached requirements; confirmed criteria; rule/LLM findings with source evidence and uncertainty; history/recheck/deletion. The front end calls only Go; Python/FastAPI is internal; SQLite and document files are local. No auth, multi-user service, OCR, universal formatting compliance or PDF export. JSON export FR09 is Should, added only after Must work. See [PCA-23 SRS](https://github.com/sajltaha/paper-compliance-assistant/pull/15).
 
+## Optional extensions after the core MVP
+
+The mandatory Capstone scope remains single-user and local. The following ideas are future enhancements, not new Must/Should requirements, assigned tasks or committed deadlines. Revisit them only after the core workflow is working and tested and the team has spare capacity.
+
+- **Accounts and multi-user mode:** add registration, authentication, per-user document/history ownership and isolation. Reassess database and deployment choices only when the need for concurrent users is demonstrated.
+- **Journal and conference requirements catalogue / venue matching:** suggested by Talgat's Capstone instructor during his defense, as reported by Talgat. Explore reusable, versioned requirement profiles for relevant Kazakhstan journals and conferences (e.g., AITU venues, subject to verified official requirements). A user could select a profile instead of entering criteria manually, or compare a manuscript against several eligible profiles to identify better-fitting venues. Preserve source URLs, edition/track, effective dates and criteria provenance; distinguish mandatory failures, unsupported checks and thematic fit. An eventual ranking is a decision aid, not a prediction or guarantee of acceptance. Validate the scoring and catalogue maintenance approach before implementation.
+
+No YouTrack cards, effort estimates or changes to the agreed MVP baseline are introduced by these ideas.
+
 ## Remaining work and effort
 
 Estimates include implementation, initial tests and review. Talgat owns Vue, Go API, storage, consent, result validation and integration. Kaisar owns document processing, FastAPI, rule/LLM evaluation and its verification. Each prepares their individual submission. The dependency column is a planning gate (not a new YouTrack formal link); interface fixtures support concurrent development.
@@ -51,7 +60,7 @@ Estimates include implementation, initial tests and review. Talgat owns Vue, Go 
 
 Kaisar's estimate (90 h) is taken from his [draft plan in PR #14](https://github.com/sajltaha/paper-compliance-assistant/pull/14), not a new commitment. Talgat's 86 h is a proposed estimate; total 176 person-hours. The concentrated W5/W6 allocations (Talgat 28/24 h; Kaisar 26/26 h) are a capacity risk, not a guarantee. Start independent work early where possible; verify weekly availability and escalate the required scope/timing if needed. Do not silently move Must requirements out of the MVP. The estimate does not represent the full 150-hour course, earlier work or a separate final-defense timesheet.
 
-**Integration gates.** Review PR #15 and #16 first. #17 is stacked on #16; merge #16 first and retarget #17 if necessary. Reconcile source anchors, applicability, consent (including normalization), request/response and errors with #11/#12. Talgat can implement Vue/Go using mock JSON while Kaisar develops FastAPI and parser/evaluation independently. Both need the agreed contract for real integration; neither must wait to begin. Confirm actual service tests before declaring MTR integrated. Freeze labels/corpus before held-out benchmarks; verify actual results before PA4. Only tag the shared accepted checkpoint when both approve it.
+**Integration gates.** PA2 integration review and merging are complete: PRs #11–18 were merged into main after contract reconciliation. Actual Go/Python service integration remains an MTR gate. Talgat can implement Vue/Go using mock JSON while Kaisar develops FastAPI and parser/evaluation independently. Both need the agreed contract for real integration; neither must wait to begin. Confirm actual service tests before declaring MTR integrated. Freeze labels/corpus before held-out benchmarks; verify actual results before PA4. Only tag the shared accepted checkpoint when both approve it.
 
 ## Risk register
 
@@ -74,16 +83,16 @@ L/M/H probability and impact are initial qualitative judgments, not measured fre
 
 ## Feedback, evaluation and review
 
-The first diploma checkpoint panel noted a strong analytical basis and documentation, but extraction, criterion evaluation, AI integration and persistence still needed implementation. It requested methodology validation and consistent documentation/submission links. The PA2 response is the SRS/traceability update (#15), design/contract (#16), offline integration PoC (#17) and Kaisar's extraction, hybrid, UX and benchmark proposals (#11–14); the integrated implementation and real evaluation remain open. No new PA2 supervisor feedback or approval is recorded. Ask the supervisor to confirm Kazakhstan/institutional standards applicability, local scope, rubric/benchmark feasibility (8 development + at least 20 held-out rights-cleared manuscripts, 8–12 criteria each), and checkpoint timing. Record actual feedback and revisions when received. The [evaluation protocol PR #14](https://github.com/sajltaha/paper-compliance-assistant/pull/14) proposes rules-only, whole-document LLM and hybrid baselines; macro-F1 with coverage, evidence support, latency, tokens/cost and stability. No actual external benchmark has been performed.
+The first diploma checkpoint panel noted a strong analytical basis and documentation, but extraction, criterion evaluation, AI integration and persistence still needed implementation. It requested methodology validation and consistent documentation/submission links. The PA2 response is the SRS/traceability update (#15), design/contract (#16), offline integration PoC (#17) and Kaisar's extraction, hybrid, UX and benchmark proposals (#11–14); the integrated implementation and real evaluation remain open. Talgat reported the Capstone instructor's venue-catalogue suggestion; see Optional extensions above. No new diploma supervisor approval is recorded. Open supervisor discussion: Kazakhstan/institutional standards applicability and rubric/benchmark feasibility (8 development + at least 20 held-out rights-cleared manuscripts, 8–12 criteria each). The team intends to keep the existing single-user MVP and course milestones, and plans to fund OpenAI API usage for the hybrid method; model, budget cap and actual paid calls remain unconfirmed. Record actual feedback and revisions when received. The [evaluation protocol PR #14](https://github.com/sajltaha/paper-compliance-assistant/pull/14) proposes rules-only, whole-document LLM and hybrid baselines; macro-F1 with coverage, evidence support, latency, tokens/cost and stability. No actual external benchmark has been performed.
 
 | Personal PA2 evidence (Talgat) | Status at baseline |
 |---|---|
 | [PCA-23 / PR #15](https://github.com/sajltaha/paper-compliance-assistant/pull/15) | SRS 20 unique requirements and 20 planned tests: consistency checked; no full application tests. |
 | [PCA-25 / PR #16](https://github.com/sajltaha/paper-compliance-assistant/pull/16) | Six SVG views, four ADRs, API contract and fixtures; positive schema and invalid-anchor fixture checked. |
 | [PCA-27 / PR #17](https://github.com/sajltaha/paper-compliance-assistant/pull/17) | Offline Go HTTP adapter; [backend CI](https://github.com/sajltaha/paper-compliance-assistant/actions/runs/50604709332) passed format and Go tests. No real provider, persistence or production deployment. |
-| PCA-29 | This plan/risk register plus separate individual report; team review pending. |
+| PCA-29 | This plan/risk register plus separate individual report; merged as PR #18. |
 
-PRs #15–17 are open, not merged. Kaisar's #11–14 are open draft PRs, with his own local reproduction described in their evidence; his work is referenced as shared, not Talgat's individual implementation.
+PRs #11–18 are merged into main. Kaisar's own local reproduction is described in his evidence; his work is referenced as shared, not Talgat's individual implementation. Final checkpoint tagging remains pending.
 
 ## AI use record
 
