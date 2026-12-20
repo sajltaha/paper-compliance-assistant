@@ -1,0 +1,413 @@
+{
+  "description": "Synthetic contract examples, not actual execution results. Repeated-digit hashes and model names are illustrative placeholders; no PDF binary, provider calls, timings or credentials are included. The mock fixture is for isolated tests only. Cases with base_request mean shallow-copy the named request, then apply request_overrides before sending. Negative cases require a stub transport/provider.",
+  "version": "v1",
+  "extract": {
+    "method": "POST",
+    "path": "/extract",
+    "multipart": {
+      "document_id": "d-fixture",
+      "file": "synthetic fixture PDF (provide test binary separately)"
+    },
+    "expected_http": 200,
+    "response": {
+      "document_id": "d-fixture",
+      "document_hash": "1111111111111111111111111111111111111111111111111111111111111111",
+      "extraction_status": "completed",
+      "parser": {
+        "name": "fixture-parser",
+        "version": "fixture-v1"
+      },
+      "blocks": [
+        {
+          "block_id": "b1",
+          "section": "abstract",
+          "text": "Abstract",
+          "page": 1,
+          "anchor": "pdf:1:line:1"
+        },
+        {
+          "block_id": "b2",
+          "section": "abstract",
+          "text": "This synthetic paper evaluates a small document processing prototype.",
+          "page": 1,
+          "anchor": "pdf:1:line:2"
+        },
+        {
+          "block_id": "b3",
+          "section": "limitations",
+          "text": "Limitations",
+          "page": 2,
+          "anchor": "pdf:2:line:1"
+        },
+        {
+          "block_id": "b4",
+          "section": "limitations",
+          "text": "Our dataset contains only five examples from one institution.",
+          "page": 2,
+          "anchor": "pdf:2:line:2"
+        }
+      ],
+      "quality": {
+        "abstract_complete": true
+      },
+      "warnings": [
+        "Text-only synthetic example; layout/OCR not verified."
+      ]
+    }
+  },
+  "extract_failure": {
+    "method": "POST",
+    "path": "/extract",
+    "multipart": {
+      "document_id": "d-unreadable",
+      "file": "synthetic unreadable PDF"
+    },
+    "expected_http": 422,
+    "response": {
+      "error": {
+        "code": "EXTRACTION_FAILED",
+        "message": "No extractable text.",
+        "retryable": false
+      }
+    }
+  },
+  "normalize": {
+    "method": "POST",
+    "path": "/normalize",
+    "request": {
+      "source": {
+        "source_id": "s-fixture",
+        "source_hash": "2222222222222222222222222222222222222222222222222222222222222222",
+        "metadata": {
+          "venue": "Synthetic example",
+          "edition": null,
+          "paper_type": null,
+          "stage": null,
+          "rule_source": null,
+          "rule_version": null,
+          "captured_at": null
+        },
+        "blocks": [
+          {
+            "block_id": "s1",
+            "section": "unknown",
+            "text": "The abstract must contain no more than 8 words.",
+            "page": null,
+            "anchor": "text:1"
+          },
+          {
+            "block_id": "s2",
+            "section": "unknown",
+            "text": "The paper must discuss at least one specific study limitation.",
+            "page": null,
+            "anchor": "text:2"
+          }
+        ]
+      },
+      "provider_mode": "local",
+      "provider": null,
+      "model": null,
+      "input_hash": null,
+      "consent": null
+    },
+    "expected_http": 200,
+    "response": {
+      "source_id": "s-fixture",
+      "criteria": [
+        {
+          "id": "c-abstract",
+          "wording": "The abstract must contain no more than 8 words.",
+          "kind": "abstract_max_words",
+          "max_words": 8,
+          "modality": "mandatory",
+          "applicability": "applicable",
+          "priority": "Must",
+          "source_ref": {
+            "block_id": "s1",
+            "quote": "The abstract must contain no more than 8 words."
+          }
+        },
+        {
+          "id": "c-limitations",
+          "wording": "The paper must discuss at least one specific study limitation.",
+          "kind": "semantic",
+          "max_words": null,
+          "modality": "mandatory",
+          "applicability": "applicable",
+          "priority": "Must",
+          "source_ref": {
+            "block_id": "s2",
+            "quote": "The paper must discuss at least one specific study limitation."
+          }
+        }
+      ],
+      "metadata": {
+        "provider_mode": "local",
+        "provider": null,
+        "model": null,
+        "prompt_version": null,
+        "schema_version": "v1",
+        "input_tokens": null,
+        "output_tokens": null,
+        "elapsed_ms": null
+      }
+    }
+  },
+  "evaluate": {
+    "method": "POST",
+    "path": "/evaluate",
+    "request": {
+      "run_id": "r-fixture",
+      "document_id": "d-fixture",
+      "document_hash": "1111111111111111111111111111111111111111111111111111111111111111",
+      "extraction_status": "completed",
+      "quality": {
+        "abstract_complete": true
+      },
+      "blocks": [
+        {
+          "block_id": "b1",
+          "section": "abstract",
+          "text": "Abstract",
+          "page": 1,
+          "anchor": "pdf:1:line:1"
+        },
+        {
+          "block_id": "b2",
+          "section": "abstract",
+          "text": "This synthetic paper evaluates a small document processing prototype.",
+          "page": 1,
+          "anchor": "pdf:1:line:2"
+        },
+        {
+          "block_id": "b3",
+          "section": "limitations",
+          "text": "Limitations",
+          "page": 2,
+          "anchor": "pdf:2:line:1"
+        },
+        {
+          "block_id": "b4",
+          "section": "limitations",
+          "text": "Our dataset contains only five examples from one institution.",
+          "page": 2,
+          "anchor": "pdf:2:line:2"
+        }
+      ],
+      "criteria_set_id": "cs-fixture",
+      "version": 1,
+      "confirmed": true,
+      "criteria": [
+        {
+          "id": "c-abstract",
+          "wording": "The abstract must contain no more than 8 words.",
+          "kind": "abstract_max_words",
+          "max_words": 8,
+          "modality": "mandatory",
+          "applicability": "applicable",
+          "priority": "Must",
+          "source_ref": {
+            "block_id": "s1",
+            "quote": "The abstract must contain no more than 8 words."
+          }
+        },
+        {
+          "id": "c-limitations",
+          "wording": "The paper must discuss at least one specific study limitation.",
+          "kind": "semantic",
+          "max_words": null,
+          "modality": "mandatory",
+          "applicability": "applicable",
+          "priority": "Must",
+          "source_ref": {
+            "block_id": "s2",
+            "quote": "The paper must discuss at least one specific study limitation."
+          }
+        }
+      ],
+      "provider_mode": "local",
+      "provider": null,
+      "model": null,
+      "input_hash": null,
+      "consent": null
+    },
+    "expected_http": 200,
+    "response": {
+      "status": "completed",
+      "result": {
+        "run_id": "r-fixture",
+        "findings": [
+          {
+            "criterion_id": "c-abstract",
+            "engine": "rule",
+            "status": "fail",
+            "explanation": "Verified abstract has 9 words; limit is 8.",
+            "evidence": [
+              {
+                "block_id": "b2",
+                "quote": "This synthetic paper evaluates a small document processing prototype.",
+                "page": 1
+              }
+            ],
+            "recommendation": "Shorten the abstract by at least 1 word."
+          },
+          {
+            "criterion_id": "c-limitations",
+            "engine": "llm",
+            "status": "insufficient_evidence",
+            "explanation": "Semantic evaluation was not run in local rules-only mode.",
+            "evidence": [],
+            "recommendation": null
+          }
+        ]
+      },
+      "metadata": {
+        "provider_mode": "local",
+        "provider": null,
+        "model": null,
+        "prompt_version": null,
+        "schema_version": "v1",
+        "input_tokens": null,
+        "output_tokens": null,
+        "elapsed_ms": null
+      }
+    }
+  },
+  "mock_evaluate": {
+    "method": "POST",
+    "path": "/evaluate",
+    "expected_http": 200,
+    "response": {
+      "status": "completed",
+      "result": {
+        "run_id": "r-fixture",
+        "findings": [
+          {
+            "criterion_id": "c-abstract",
+            "engine": "rule",
+            "status": "fail",
+            "explanation": "Verified abstract has 9 words; limit is 8.",
+            "evidence": [
+              {
+                "block_id": "b2",
+                "quote": "This synthetic paper evaluates a small document processing prototype.",
+                "page": 1
+              }
+            ],
+            "recommendation": "Shorten the abstract by at least 1 word."
+          },
+          {
+            "criterion_id": "c-limitations",
+            "engine": "llm",
+            "status": "pass",
+            "explanation": "MOCK: synthetic limitation is present.",
+            "evidence": [
+              {
+                "block_id": "b4",
+                "quote": "Our dataset contains only five examples from one institution.",
+                "page": 2
+              }
+            ],
+            "recommendation": null
+          }
+        ]
+      },
+      "metadata": {
+        "provider_mode": "mock",
+        "provider": null,
+        "model": null,
+        "prompt_version": "pca26-semantic-v1",
+        "schema_version": "v1",
+        "input_tokens": null,
+        "output_tokens": null,
+        "elapsed_ms": null
+      }
+    },
+    "base_request": "evaluate.request",
+    "request_overrides": {
+      "provider_mode": "mock"
+    }
+  },
+  "external_without_consent": {
+    "method": "POST",
+    "path": "/evaluate",
+    "expected_http": 403,
+    "response": {
+      "error": {
+        "code": "CONSENT_INVALID",
+        "message": "Missing or invalid server authorization.",
+        "retryable": false
+      }
+    },
+    "base_request": "evaluate.request",
+    "request_overrides": {
+      "provider_mode": "external",
+      "provider": "openai",
+      "model": "fixture-model",
+      "input_hash": "3333333333333333333333333333333333333333333333333333333333333333"
+    }
+  },
+  "provider_timeout": {
+    "method": "POST",
+    "path": "/evaluate",
+    "expected_http": 504,
+    "response": {
+      "error": {
+        "code": "PROVIDER_TIMEOUT",
+        "message": "Semantic provider timed out.",
+        "retryable": true
+      }
+    },
+    "base_request": "evaluate.request",
+    "request_overrides": {
+      "provider_mode": "external",
+      "provider": "openai",
+      "model": "fixture-model",
+      "input_hash": "3333333333333333333333333333333333333333333333333333333333333333",
+      "consent": {
+        "consent_id": "grant-fixture",
+        "operation": "evaluate",
+        "provider": "openai",
+        "model": "fixture-model",
+        "input_hash": "3333333333333333333333333333333333333333333333333333333333333333"
+      }
+    }
+  },
+  "invalid_evidence": {
+    "description": "Stub response to reject at Go validation: schema-valid but block ID does not exist.",
+    "result": {
+      "run_id": "r-fixture",
+      "findings": [
+        {
+          "criterion_id": "c-abstract",
+          "engine": "rule",
+          "status": "fail",
+          "explanation": "Verified abstract has 9 words; limit is 8.",
+          "evidence": [
+            {
+              "block_id": "invented",
+              "quote": "This synthetic paper evaluates a small document processing prototype.",
+              "page": 1
+            }
+          ],
+          "recommendation": "Shorten the abstract by at least 1 word."
+        },
+        {
+          "criterion_id": "c-limitations",
+          "engine": "llm",
+          "status": "insufficient_evidence",
+          "explanation": "Semantic evaluation was not run in local rules-only mode.",
+          "evidence": [],
+          "recommendation": null
+        }
+      ]
+    },
+    "expected_error": {
+      "error": {
+        "code": "INVALID_RESULT",
+        "message": "Unverifiable evidence anchor or quote.",
+        "retryable": false
+      }
+    }
+  }
+}
