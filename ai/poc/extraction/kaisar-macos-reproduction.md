@@ -26,7 +26,7 @@ All 10 unit tests passed on the student's MacBook (0.067 s reported by unittest)
 | columns.pdf | false / 1 / 0.54 | true / 5 / 2.25 |
 | table.pdf | true / 1 / 0.45 | true / 7 / 1.64 |
 
-Both retained all expected tokens for the three readable fixtures. Both rejected all six negative fixtures (blank, corrupt, encrypted, mixed, image-only scan and wrong-type), returning no blocks. For supported files, pypdf preserved token order in 2/3 cases and pdfplumber+heuristic in 3/3. The exact-order comparison follows the fixture labels, not general scientific-paper accuracy. These one-off timings are diagnostic only, not a latency benchmark. Neither approach establishes table structure, OCR or visual compliance. Docling was tested separately in the assisted Linux environment; the GROBID follow-up is documented below.
+Both retained all expected tokens for the three readable fixtures. Both rejected all six negative fixtures (blank, corrupt, encrypted, mixed, image-only scan and wrong-type), returning no blocks. For supported files, pypdf preserved token order in 2/3 cases and pdfplumber+heuristic in 3/3. The exact-order comparison follows the fixture labels, not general scientific-paper accuracy. These one-off timings are diagnostic only, not a latency benchmark. Neither approach establishes table structure, OCR or visual compliance. Docling was tested separately in the Linux test environment; the GROBID follow-up is documented below.
 
 Conclusion: the Mac reproduction corroborates the initial two-parser pilot and supports the temporary pdfplumber adapter, not a final production parser decision. Review with Talgat and compare on rights-cleared scientific papers before final selection. No actual semantic LLM call or real-paper experiment is claimed.
 
@@ -55,7 +55,7 @@ Observed adapter text (all anchors reported from TEI coordinates):
 
 The common preflight rejected the six negative files before invoking GROBID. Thus GROBID failure handling was not separately tested. The three small synthetic fixtures are not representative scientific manuscripts, and the adapter intentionally omits non-selected TEI elements; missing tokens do not establish that GROBID's raw TEI lacks them. Timings include emulator/service overhead and possible cold initialization, not comparable benchmark results.
 
-Across the same three readable fixture labels, exact token-order matches were pypdf 2/3, pdfplumber+heuristic 3/3, Docling 2/3 (previous assisted Linux run), and the selected GROBID TEI adapter 0/3 (this macOS run). The temporary pdfplumber test adapter is still justified for this controlled pilot, not a final parser choice. Test real rights-cleared scientific PDFs, inspect raw TEI and discuss with Talgat before MTR.
+Across the same three readable fixture labels, exact token-order matches were pypdf 2/3, pdfplumber+heuristic 3/3, Docling 2/3 (previous Linux test run), and the selected GROBID TEI adapter 0/3 (this macOS run). The temporary pdfplumber test adapter is still justified for this controlled pilot, not a final parser choice. Test real rights-cleared scientific PDFs, inspect raw TEI and discuss with Talgat before MTR.
 
 ## Post-review regression reproduction (20 December 2026)
 

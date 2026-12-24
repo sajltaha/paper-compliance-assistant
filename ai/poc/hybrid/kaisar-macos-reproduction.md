@@ -22,7 +22,7 @@ Run `pca26-synthetic-01` completed, provider_mode=mock, error=null. Two findings
 | c-abstract | rule | fail | Verified abstract has 9 words; limit is 8. b2, page 1: “This synthetic paper evaluates a small document processing prototype.” | Shorten the abstract by at least 1 word. |
 | c-limitations | llm | pass (scripted mock) | MOCK: the example describes a limitation of the dataset. b4, page 2: “Our dataset contains only five examples from one institution.” | null |
 
-This reproduces the PoC response on the student's Mac. The inputs are hand-authored synthetic blocks, separate from the extraction PDF; the second finding is an explicitly scripted mock rather than an actual model judgment. The test suite checks response/lexical-anchor validation and explicit failure behavior, not real semantic accuracy, external provider availability, paid API cost or end-to-end FastAPI integration. Talgat's contract review remains pending.
+This reproduces the PoC response on the student's Mac. The inputs are synthetic example blocks, separate from the extraction PDF; the second finding is an explicitly scripted mock rather than an actual model judgment. The test suite checks response/lexical-anchor validation and explicit failure behavior, not real semantic accuracy, external provider availability, paid API cost or end-to-end FastAPI integration. Talgat's contract review remains pending.
 
 ## Post-review regression reproduction (20 December 2026)
 

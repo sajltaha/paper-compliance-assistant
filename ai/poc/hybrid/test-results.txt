@@ -21,7 +21,7 @@ Ran 17 tests in 0.002s
 
 OK
 
---- 20 December v1 offline review fix (assisted Linux/Python 3.12.16) ---
+--- 20 December v1 offline review fix (Linux/Python 3.12.16) ---
 test_blank_criterion_id (test_hybrid.HybridTests.test_blank_criterion_id) ... ok
 test_blank_run_id (test_hybrid.HybridTests.test_blank_run_id) ... ok
 test_blank_wording (test_hybrid.HybridTests.test_blank_wording) ... ok

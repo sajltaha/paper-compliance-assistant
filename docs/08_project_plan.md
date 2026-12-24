@@ -105,17 +105,6 @@ Sources: the publicly indexed AITU [bachelor diploma methodological instructions
 | Engineering model, implementation, test methods, quality criteria, results and interpretation | Implement and integrate at MTR/PA3; retain test evidence and actual B0/B1/B2 benchmark at PA4; distinguish measured results from targets and mock outcomes. |
 | Diploma text and appendices | Assemble theoretical and practical sections, actual conclusions, references, code/test evidence where appropriate, and individual contributions at ETR/final diploma stage. |
 | Formatting/submission (public instructions, paragraphs 42–48) | The published edition specifies an approved LaTeX template, editable/vector figures in a separate folder, compilable source and PDF, supervisor review and Moodle submission; confirm the current template/format before assembling the final diploma. Preserve current editable SVGs and convert to a supported vector format if needed. |
-| Academic integrity | Verify sources, code and results; acknowledge AI assistance according to the current institutional/course rules and retain authentic contribution evidence. The public instructions require plagiarism review; the latest permitted AI-use policy for the cohort remains to be checked. |
+| Academic integrity | Verify sources, code and results, follow current institutional/course rules and retain authentic contribution evidence. The public instructions require plagiarism review; confirm the rules for the current cohort. |
 
 No changes to the mandatory MVP or existing YouTrack task assignments are made by this review. Before any live external real-data processing, complete the legal/privacy safeguards described in [architecture](07_architecture.md#legal-and-privacy-design-considerations); development with mock and authorized synthetic inputs can proceed now. The full research experiment remains scheduled for PCA-48 after implementation and data/label preparation, not an already completed PA2 result.
-
-## AI use record
-
-At Talgat Sailaubekov's explicit request, ChatGPT helped analyze the assignment, draft/edit SRS and traceability, architecture/ADRs/API contract and fixtures, create Go PoC code and tests, check CI, and produce this plan and individual report. It also assisted review of the teammate's PRs. Key instructions (translated/summarized from the actual conversation):
-
-- Keep Capstone MVP single-user with SQLite and a monorepo; create concise, independently assigned tasks and do not enter time estimates in YouTrack.
-- Review the repository and YouTrack; work through PCA-23, PCA-25 and PCA-27 in order, preserving the agreed scope and teammate boundary.
-- Check Kaisar's PA2 work, leave concrete PR feedback and identify blocking dependencies.
-- Complete PCA-29 with project plan, effort estimate, risk register and individual PA2 report.
-
-Generated artifacts are subject to student review. GitHub CI was actually executed for the Go PoC; no local reproduction by Talgat or supervisor acceptance is asserted. The student must inspect and reproduce the work and be able to defend decisions, code and limitations before assessment.

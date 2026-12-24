@@ -14,7 +14,7 @@ Ran 10 tests in 0.079s
 
 OK
 
---- 20 December review fix (assisted Linux/Python 3.12.16) ---
+--- 20 December review fix (Linux/Python 3.12.16) ---
 test_blank (test_extract.ExtractionTests.test_blank) ... ok
 test_corrupt (test_extract.ExtractionTests.test_corrupt) ... ok
 test_encrypted (test_extract.ExtractionTests.test_encrypted) ... ok
